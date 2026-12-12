@@ -2,6 +2,7 @@
 namespace DIMA.Inventory.API;
 
 using Microsoft.Inventory.Journal;
+using Microsoft.Foundation.NoSeries;
 
 page 50203 "DIMA API Item Journal Lines"
 {
@@ -81,6 +82,27 @@ page 50203 "DIMA API Item Journal Lines"
                     Caption = 'Last Modified Date Time';
                     Editable = false;
                 }
+                field(Sucursal; Rec."Shortcut Dimension 1 Code")
+                {
+                    Caption = 'Sucursal';
+                }
+                field(AreaNegocio; Rec."Shortcut Dimension 2 Code")
+                {
+                    Caption = 'Área Negocio';
+                }
+                field(GlosaParaContabilidad; Rec.GlosaDiarioDocParaContabilidad)
+                {
+                    Caption = 'Glosa para contabilidad';
+                }
+                field(GlosaInventario; Rec.GlosaDiarioProd)
+                {
+                    Caption = 'Glosa inventario';
+                }
+                field(createdByAPI; Rec."DIMA Created By API")
+                {
+                    Caption = 'Registrado desde API';
+                    Editable = false;
+                }
             }
         }
     }
@@ -98,6 +120,8 @@ page 50203 "DIMA API Item Journal Lines"
         LastItemJournalLine: Record "Item Journal Line";
         JournalTemplateName: Code[10];
         JournalBatchName: Code[10];
+        NoSeries: Codeunit "No. Series";
+        GeneratedDocumentNo: Code[20];
     begin
         // 1. Conservar los datos recibidos.
         TempItemJournalLine := Rec;
@@ -113,6 +137,8 @@ page 50203 "DIMA API Item Journal Lines"
 
         // 4. Inicializar el nuevo registro.
         Rec.Init();
+
+        Rec."DIMA Created By API" := true;
 
         Rec.Validate(
             "Journal Template Name",
@@ -142,11 +168,20 @@ page 50203 "DIMA API Item Journal Lines"
         if TempItemJournalLine."Line No." <> 0 then
             Rec."Line No." := TempItemJournalLine."Line No.";
 
+        if ItemJournalBatch."No. Series" = '' then
+            Error(
+                'La sección del diario %1 no tiene configurada una serie numérica. Configure el campo "No. serie" de la sección antes de continuar.',
+                JournalBatchName);
+
         // 6. Validar los datos del movimiento.
         if TempItemJournalLine."Posting Date" <> 0D then
             Rec.Validate(
                 "Posting Date",
-                TempItemJournalLine."Posting Date");
+                TempItemJournalLine."Posting Date")
+        else
+            Rec.Validate(
+                "Posting Date",
+                WorkDate());
 
         Rec.Validate(
             "Entry Type",
@@ -165,10 +200,6 @@ page 50203 "DIMA API Item Journal Lines"
                 "Unit of Measure Code",
                 TempItemJournalLine."Unit of Measure Code");
 
-        Rec.Validate(
-            "Document No.",
-            TempItemJournalLine."Document No.");
-
         if TempItemJournalLine.Description <> '' then
             Rec.Validate(
                 Description,
@@ -177,6 +208,24 @@ page 50203 "DIMA API Item Journal Lines"
         Rec.Validate(
             Quantity,
             TempItemJournalLine.Quantity);
+
+        Rec.Validate(
+            "Shortcut Dimension 1 Code",
+            TempItemJournalLine."Shortcut Dimension 1 Code");
+
+        Rec.Validate(
+            "Shortcut Dimension 2 Code",
+            TempItemJournalLine."Shortcut Dimension 2 Code");
+
+        if TempItemJournalLine.GlosaDiarioDocParaContabilidad <> '' then
+            Rec.Validate(
+                GlosaDiarioDocParaContabilidad,
+                TempItemJournalLine.GlosaDiarioDocParaContabilidad);
+
+        if TempItemJournalLine.GlosaDiarioProd <> '' then
+            Rec.Validate(
+                GlosaDiarioProd,
+                TempItemJournalLine.GlosaDiarioProd);
 
         exit(true);
     end;
