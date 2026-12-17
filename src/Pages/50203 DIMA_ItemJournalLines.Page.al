@@ -51,7 +51,6 @@ page 50203 "DIMA API Item Journal Lines"
                 {
                     Caption = 'Entry Type';
                 }
-
                 field(documentNumber; Rec."Document No.")
                 {
                     Caption = 'Document No.';
@@ -64,19 +63,20 @@ page 50203 "DIMA API Item Journal Lines"
 
                 field(locationCode; Rec."Location Code")
                 {
-                    Caption = 'Location Code';
+                    Caption = 'Código Almacén';
                 }
-
+                field(newLocationCode; Rec."New Location Code")
+                {
+                    Caption = 'Código Almacén Destino';
+                }
                 field(quantity; Rec.Quantity)
                 {
                     Caption = 'Quantity';
                 }
-
                 field(unitOfMeasureCode; Rec."Unit of Measure Code")
                 {
                     Caption = 'Unit of Measure Code';
                 }
-
                 field(lastModifiedDateTime; Rec.SystemModifiedAt)
                 {
                     Caption = 'Last Modified Date Time';
@@ -86,9 +86,17 @@ page 50203 "DIMA API Item Journal Lines"
                 {
                     Caption = 'Sucursal';
                 }
+                field(newSucursal; Rec."New Shortcut Dimension 1 Code")
+                {
+                    Caption = 'Sucursal Destino';
+                }
                 field(AreaNegocio; Rec."Shortcut Dimension 2 Code")
                 {
                     Caption = 'Área Negocio';
+                }
+                field(newAreaNegocio; Rec."New Shortcut Dimension 2 Code")
+                {
+                    Caption = 'Área Negocio Destino';
                 }
                 field(GlosaParaContabilidad; Rec.GlosaDiarioDocParaContabilidad)
                 {
@@ -122,6 +130,7 @@ page 50203 "DIMA API Item Journal Lines"
         JournalBatchName: Code[10];
         NoSeries: Codeunit "No. Series";
         GeneratedDocumentNo: Code[20];
+        ItemJournalTemplate: Record "Item Journal Template";
     begin
         // 1. Conservar los datos recibidos.
         TempItemJournalLine := Rec;
@@ -134,6 +143,8 @@ page 50203 "DIMA API Item Journal Lines"
         ItemJournalBatch.Get(
             JournalTemplateName,
             JournalBatchName);
+
+        ItemJournalTemplate.Get(JournalTemplateName);
 
         // 4. Inicializar el nuevo registro.
         Rec.Init();
@@ -183,9 +194,14 @@ page 50203 "DIMA API Item Journal Lines"
                 "Posting Date",
                 WorkDate());
 
-        Rec.Validate(
-            "Entry Type",
-            TempItemJournalLine."Entry Type");
+        if ItemJournalTemplate.Type = ItemJournalTemplate.Type::Transfer then
+            Rec.Validate(
+                "Entry Type",
+                Rec."Entry Type"::Transfer)
+        else
+            Rec.Validate(
+                "Entry Type",
+                TempItemJournalLine."Entry Type");
 
         Rec.Validate(
             "Item No.",
@@ -194,6 +210,11 @@ page 50203 "DIMA API Item Journal Lines"
         Rec.Validate(
             "Location Code",
             TempItemJournalLine."Location Code");
+
+        if TempItemJournalLine."New Location Code" <> '' then
+            Rec.Validate(
+                "New Location Code",
+                TempItemJournalLine."New Location Code");
 
         if TempItemJournalLine."Unit of Measure Code" <> '' then
             Rec.Validate(
@@ -214,8 +235,16 @@ page 50203 "DIMA API Item Journal Lines"
             TempItemJournalLine."Shortcut Dimension 1 Code");
 
         Rec.Validate(
+            "New Shortcut Dimension 1 Code",
+            TempItemJournalLine."New Shortcut Dimension 1 Code");
+
+        Rec.Validate(
             "Shortcut Dimension 2 Code",
             TempItemJournalLine."Shortcut Dimension 2 Code");
+
+        Rec.Validate(
+            "New Shortcut Dimension 2 Code",
+            TempItemJournalLine."New Shortcut Dimension 2 Code");
 
         if TempItemJournalLine.GlosaDiarioDocParaContabilidad <> '' then
             Rec.Validate(
