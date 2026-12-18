@@ -2,7 +2,7 @@
   "id": "327031a4-7227-4e28-bca4-302187be9955",
   "name": "Exomad Green CRM",
   "publisher": "DIMA LTDA",
-  "version": "1.0.0.32",
+  "version": "1.0.0.33",
   "brief": "Módulo CRM para Exomad Green — Business Central",
   "description": "Gestión de oportunidades, inventario de CORCs, contratos y facturación para Exomad Green",
   "privacyStatement": "",
@@ -22,7 +22,13 @@
       "name": "RendicionesDeCompras",
       "publisher": "DIMA LTDA",
       "version": "1.0.0.113"
-    }    
+    },
+    {
+      "id": "281248f0-e3a4-4983-ae3a-39487f5b8463",
+      "name": "ExomadCRM",
+      "publisher": "DIMA LTDA",
+      "version": "1.0.0.30"
+    }        
   ],
   "screenshots": [],
   "platform": "1.0.0.0",
@@ -38,7 +44,7 @@
     "allowDownloadingSource": true,
     "includeSourceInSymbolFile": true
   },
-  "runtime": "14.0",
+  "runtime": "17.0",
   "features": [
     "NoImplicitWith"
   ]
