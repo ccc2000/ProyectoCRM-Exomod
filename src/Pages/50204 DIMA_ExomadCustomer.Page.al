@@ -1,4 +1,4 @@
-page 50204 "DIMA Exomad Customers API"
+page 50204 "DIMA Customers API"
 {
     PageType = API;
 
@@ -6,8 +6,8 @@ page 50204 "DIMA Exomad Customers API"
     APIGroup = 'crm';
     APIVersion = 'v1.0';
 
-    EntityName = 'exomadCustomer';
-    EntitySetName = 'exomadCustomers';
+    EntityName = 'customer';
+    EntitySetName = 'customers';
 
     DelayedInsert = true;
 
