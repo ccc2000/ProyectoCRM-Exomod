@@ -1,4 +1,4 @@
-page 50207 "DIMA Oportunity Entry API"
+page 50210 "DIMA Oportunity Entry API"
 {
     PageType = API;
 
