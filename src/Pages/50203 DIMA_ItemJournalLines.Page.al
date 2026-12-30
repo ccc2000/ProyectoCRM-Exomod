@@ -234,17 +234,27 @@ page 50203 "DIMA API Item Journal Lines"
             "Shortcut Dimension 1 Code",
             TempItemJournalLine."Shortcut Dimension 1 Code");
 
-        Rec.Validate(
-            "New Shortcut Dimension 1 Code",
-            TempItemJournalLine."New Shortcut Dimension 1 Code");
+        // Rec.Validate(
+        //     "New Shortcut Dimension 1 Code",
+        //     TempItemJournalLine."New Shortcut Dimension 1 Code");
+        // CAMBIO API: solo se valida si viene con valor (es campo de transferencia).
+        if TempItemJournalLine."New Shortcut Dimension 1 Code" <> '' then
+            Rec.Validate(
+                "New Shortcut Dimension 1 Code",
+                TempItemJournalLine."New Shortcut Dimension 1 Code");
 
         Rec.Validate(
             "Shortcut Dimension 2 Code",
             TempItemJournalLine."Shortcut Dimension 2 Code");
 
-        Rec.Validate(
-            "New Shortcut Dimension 2 Code",
-            TempItemJournalLine."New Shortcut Dimension 2 Code");
+        // Rec.Validate(
+        //     "New Shortcut Dimension 2 Code",
+        //     TempItemJournalLine."New Shortcut Dimension 2 Code");
+        // CAMBIO API: solo se valida si viene con valor (es campo de transferencia).
+        if TempItemJournalLine."New Shortcut Dimension 2 Code" <> '' then
+            Rec.Validate(
+                "New Shortcut Dimension 2 Code",
+                TempItemJournalLine."New Shortcut Dimension 2 Code");
 
         if TempItemJournalLine.GlosaDiarioDocParaContabilidad <> '' then
             Rec.Validate(
